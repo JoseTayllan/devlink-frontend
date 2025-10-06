@@ -1,0 +1,19 @@
+<div class="projects-container">
+  <h2>Meus Projetos</h2>
+
+  <div class="project-grid">
+    <div class="project-card" *ngFor="let project of projects">
+      <h3>{{ project.title }}</h3>
+      <p>{{ project.description }}</p>
+      <a [href]="project.link" target="_blank">🔗 Ver projeto</a>
+      <button (click)="removeProject(project)">Excluir</button>
+    </div>
+  </div>
+
+  <div class="add-project">
+    <input [(ngModel)]="newProject.title" placeholder="Título" />
+    <input [(ngModel)]="newProject.description" placeholder="Descrição" />
+    <input [(ngModel)]="newProject.link" placeholder="Link" />
+    <button (click)="addProject()">Adicionar</button>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="skills-container">
+  <h2>Minhas Skills</h2>
+
+  <div class="skills-list">
+    <span *ngFor="let skill of skills" class="badge">
+      {{ skill }}
+      <button (click)="removeSkill(skill)">❌</button>
+    </span>
+  </div>
+
+  <div class="add-skill">
+    <input [(ngModel)]="newSkill" placeholder="Nova skill" />
+    <button (click)="addSkill()">Adicionar</button>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="portfolio-container">
+  <!-- Header -->
+  <header>
+    <h1>{{ user.name }}</h1>
+    <p>{{ user.role }}</p>
+    <p class="bio">{{ user.bio }}</p>
+  </header>
+
+  <!-- Skills -->
+  <section class="skills">
+    <h2>Skills</h2>
+    <div class="badges">
+      <span *ngFor="let skill of skills" class="badge">{{ skill }}</span>
+    </div>
+  </section>
+
+  <!-- Projetos -->
+  <section class="projects">
+    <h2>Projetos</h2>
+    <div class="project-grid">
+      <div class="project-card" *ngFor="let project of projects">
+        <div class="image-placeholder">📷</div>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        <a [href]="project.link" target="_blank">🔗 Ver projeto</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ações -->
+  <section class="actions">
+    <button>📄 Gerar Currículo PDF</button>
+    <button>🌐 Publicar Portfólio</button>
+  </section>
+</div>
