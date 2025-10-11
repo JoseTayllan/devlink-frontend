@@ -1,17 +1,22 @@
-<div class="portfolio-container">
+<div class="portfolio-container" *ngIf="user">
   <!-- Header -->
-  <header>
+  <header class="portfolio-header">
     <h1>{{ user.name }}</h1>
-    <p>{{ user.role }}</p>
-    <p class="bio">{{ user.bio }}</p>
+    <p class="role">{{ user.role || 'Desenvolvedor Fullstack' }}</p>
+    <p class="bio">
+      {{ user.bio || 'Apaixonado por tecnologia, desenvolvimento web e desafios que envolvem aprender e criar soluções reais.' }}
+    </p>
   </header>
 
   <!-- Skills -->
   <section class="skills">
     <h2>Skills</h2>
     <div class="badges">
-      <span *ngFor="let skill of skills" class="badge">{{ skill }}</span>
+      <span *ngFor="let skill of skills" class="badge">
+        {{ skill.name }} • {{ skill.level }}
+      </span>
     </div>
+    <p *ngIf="skills.length === 0" class="empty">😅 Nenhuma skill cadastrada ainda.</p>
   </section>
 
   <!-- Projetos -->
@@ -21,15 +26,28 @@
       <div class="project-card" *ngFor="let project of projects">
         <div class="image-placeholder">📷</div>
         <h3>{{ project.title }}</h3>
-        <p>{{ project.description }}</p>
-        <a [href]="project.link" target="_blank">🔗 Ver projeto</a>
+        <p *ngIf="project.description">{{ project.description }}</p>
+        <a *ngIf="project.link" [href]="project.link" target="_blank">🔗 Ver projeto</a>
       </div>
     </div>
+    <p *ngIf="projects.length === 0" class="empty">🙃 Nenhum projeto cadastrado ainda.</p>
   </section>
 
   <!-- Ações -->
-  <section class="actions">
-    <button>📄 Gerar Currículo PDF</button>
-    <button>🌐 Publicar Portfólio</button>
-  </section>
+<section class="actions">
+  <button (click)="generatePDF()">📄 Gerar Currículo PDF</button>
+  <button (click)="viewHTML()">👁️ Visualizar Internamente</button>
+  <button (click)="togglePublicPortfolio()">
+    {{ isPublic ? '🔒 Tornar Privado' : '🌍 Tornar Público' }}
+  </button>
+
+  <div *ngIf="publicLink" class="public-link">
+    <p>📢 Link público do seu portfólio:</p>
+    <input type="text" [value]="publicLink" readonly (click)="$event.target.select()">
+    <button (click)="copyLink()">📋 Copiar Link</button>
+  </div>
+</section>
 </div>
+
+<div *ngIf="loading" class="loading">⏳ Carregando portfólio...</div>
+<div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>

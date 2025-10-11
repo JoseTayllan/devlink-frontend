@@ -1,15 +1,46 @@
 <div class="skills-container">
-  <h2>Minhas Skills</h2>
+  <h2 class="title">✨ Minhas Skills</h2>
 
-  <div class="skills-list">
-    <span *ngFor="let skill of skills" class="badge">
-      {{ skill }}
-      <button (click)="removeSkill(skill)">❌</button>
-    </span>
-  </div>
+  <!-- Mensagens -->
+  <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
 
-  <div class="add-skill">
-    <input [(ngModel)]="newSkill" placeholder="Nova skill" />
-    <button (click)="addSkill()">Adicionar</button>
-  </div>
+  <!-- Formulário de nova skill -->
+  <form class="skill-form" (ngSubmit)="addSkill()">
+    <div class="form-group">
+      <input
+        type="text"
+        [(ngModel)]="newSkill"
+        name="newSkill"
+        placeholder="🧠 Nome da skill"
+        required
+      />
+      <select [(ngModel)]="newLevel" name="newLevel">
+        <option value="">Selecione o nível</option>
+        <option value="Iniciante">Iniciante</option>
+        <option value="Intermediário">Intermediário</option>
+        <option value="Avançado">Avançado</option>
+        <option value="Especialista">Especialista</option>
+      </select>
+      <button type="submit" [disabled]="loading">➕ Adicionar</button>
+    </div>
+  </form>
+
+  <hr />
+
+  <!-- Lista de skills -->
+  <div *ngIf="loading" class="loading">⏳ Carregando...</div>
+
+  <ul class="skills-list" *ngIf="!loading && skills.length > 0">
+    <li *ngFor="let skill of skills" class="skill-item">
+      <div class="skill-info">
+        <span class="skill-name">{{ skill.name }}</span>
+        <span class="skill-level">{{ skill.level }}</span>
+      </div>
+      <button class="delete-btn" (click)="deleteSkill(skill.id)">🗑️ Remover</button>
+    </li>
+  </ul>
+
+  <p *ngIf="!loading && skills.length === 0" class="empty">
+    😅 Nenhuma skill cadastrada ainda.
+  </p>
 </div>

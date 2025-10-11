@@ -1,17 +1,23 @@
 <div class="settings-container">
-  <h2>Configurações da Conta</h2>
+  <h2>⚙️ Configurações de Perfil</h2>
 
-  <form>
+  <form (ngSubmit)="saveChanges()">
+    <div class="photo-section">
+      <img [src]="previewUrl || user.photo_url || 'assets/avatar-placeholder.png'" alt="Foto" class="profile-photo">
+      <input type="file" (change)="onFileSelected($event)" />
+    </div>
+
     <label>Nome</label>
-    <input [(ngModel)]="user.name" name="name" />
+    <input type="text" [(ngModel)]="name" name="name" required>
 
-    <label>Email</label>
-    <input [(ngModel)]="user.email" name="email" />
+    <label>Cargo (Role)</label>
+    <input type="text" [(ngModel)]="role" name="role" placeholder="Ex: Desenvolvedor Fullstack">
 
-    <label>Senha</label>
-    <input [(ngModel)]="user.password" name="password" type="password" />
+    <label>Bio</label>
+    <textarea [(ngModel)]="bio" name="bio" rows="4" placeholder="Conte um pouco sobre você..."></textarea>
 
-    <button type="button" (click)="save()">Salvar Alterações</button>
-    <button type="button" class="logout" (click)="logout()">Sair</button>
+    <button type="submit">💾 Salvar Alterações</button>
   </form>
+
+  <p class="message" *ngIf="message">{{ message }}</p>
 </div>

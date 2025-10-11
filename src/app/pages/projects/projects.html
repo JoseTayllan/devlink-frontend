@@ -1,19 +1,31 @@
 <div class="projects-container">
-  <h2>Meus Projetos</h2>
+  <h2 class="title">💼 Meus Projetos</h2>
 
-  <div class="project-grid">
-    <div class="project-card" *ngFor="let project of projects">
-      <h3>{{ project.title }}</h3>
-      <p>{{ project.description }}</p>
-      <a [href]="project.link" target="_blank">🔗 Ver projeto</a>
-      <button (click)="removeProject(project)">Excluir</button>
-    </div>
-  </div>
+  <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
 
-  <div class="add-project">
-    <input [(ngModel)]="newProject.title" placeholder="Título" />
-    <input [(ngModel)]="newProject.description" placeholder="Descrição" />
-    <input [(ngModel)]="newProject.link" placeholder="Link" />
-    <button (click)="addProject()">Adicionar</button>
-  </div>
+  <!-- Formulário -->
+  <form class="project-form" (ngSubmit)="addProject()">
+    <input type="text" [(ngModel)]="newTitle" name="newTitle" placeholder="Título do projeto" required>
+    <textarea [(ngModel)]="newDescription" name="newDescription" rows="3" placeholder="Descrição (opcional)"></textarea>
+    <input type="text" [(ngModel)]="newLink" name="newLink" placeholder="Link (GitHub, Demo, etc)">
+    <button type="submit" [disabled]="loading">➕ Adicionar Projeto</button>
+  </form>
+
+  <hr>
+
+  <!-- Lista -->
+  <div *ngIf="loading" class="loading">⏳ Carregando projetos...</div>
+
+  <ul *ngIf="!loading && projects.length > 0" class="projects-list">
+    <li *ngFor="let project of projects" class="project-item">
+      <div class="project-info">
+        <h3>{{ project.title }}</h3>
+        <p *ngIf="project.description">{{ project.description }}</p>
+        <a *ngIf="project.link" [href]="project.link" target="_blank">🔗 Ver Projeto</a>
+      </div>
+      <button class="delete-btn" (click)="deleteProject(project.id)">🗑️ Remover</button>
+    </li>
+  </ul>
+
+  <p *ngIf="!loading && projects.length === 0" class="empty">😅 Nenhum projeto cadastrado ainda.</p>
 </div>

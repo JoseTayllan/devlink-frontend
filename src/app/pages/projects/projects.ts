@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { ProjectsService } from '../../services/projects.service';
 
 @Component({
   selector: 'app-projects',
@@ -9,22 +10,66 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './projects.html',
   styleUrl: './projects.scss'
 })
-export class Projects {
-  projects = [
-    { title: 'DevLink', description: 'Gerador de currículos e portfólios', link: '#' },
-    { title: 'PyFinance', description: 'App de controle financeiro', link: '#' }
-  ];
+export class Projects implements OnInit {
+  projects: any[] = [];
+  newTitle = '';
+  newDescription = '';
+  newLink = '';
+  loading = false;
+  errorMessage = '';
 
-  newProject = { title: '', description: '', link: '' };
+  constructor(private projectsService: ProjectsService) {}
 
-  addProject() {
-    if (this.newProject.title && this.newProject.description) {
-      this.projects.push({ ...this.newProject });
-      this.newProject = { title: '', description: '', link: '' };
-    }
+  ngOnInit() {
+    this.loadProjects();
   }
 
-  removeProject(project: any) {
-    this.projects = this.projects.filter(p => p !== project);
+  loadProjects() {
+    this.loading = true;
+    this.projectsService.getProjects().subscribe({
+      next: (res) => {
+        this.projects = res;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.loading = false;
+        this.errorMessage = err.error?.detail || 'Erro ao carregar projetos';
+      }
+    });
+  }
+
+  addProject() {
+    if (!this.newTitle) return;
+
+    const data = {
+      title: this.newTitle,
+      description: this.newDescription,
+      link: this.newLink
+    };
+
+    this.projectsService.addProject(data).subscribe({
+      next: (res) => {
+        this.projects.push(res);
+        this.newTitle = '';
+        this.newDescription = '';
+        this.newLink = '';
+      },
+      error: (err) => {
+        this.errorMessage = err.error?.detail || 'Erro ao adicionar projeto';
+      }
+    });
+  }
+
+  deleteProject(id: number) {
+    if (!confirm('Tem certeza que deseja remover este projeto?')) return;
+
+    this.projectsService.deleteProject(id).subscribe({
+      next: () => {
+        this.projects = this.projects.filter(p => p.id !== id);
+      },
+      error: (err) => {
+        this.errorMessage = err.error?.detail || 'Erro ao remover projeto';
+      }
+    });
   }
 }
